@@ -40,44 +40,27 @@
         
         <div class="signin-container">
             <div class="signin-left">
-                <h1 class="signin-title">Welcome Back</h1>
-                <p class="signin-subtitle">Sign in to Indie Game Hub</p>
+                <h1 class="signin-title">Welcome to Indie Game Hub</h1>
+                <p class="signin-subtitle">Enter your username to continue</p>
                 
-                <form class="signin-form">
+                <form class="signin-form" id="landingForm" action="../Library/Index.html" method="post">
                     <div class="form-group">
-                        <label for="username">Username</label>
+                        <label for="username">Username *</label>
                         <input type="text" id="username" name="username" placeholder="Enter your username" required>
                     </div>
                     
-                    <div class="form-group">
-                        <label for="password">Password</label>
-                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
-                    </div>
-                    
-                    <div class="form-options">
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="remember">
-                            <span>Remember me</span>
-                        </label>
-                        <a href="#" class="forgot-password">Forgot Password?</a>
-                    </div>
-                    
-                    <button type="submit" class="signin-button">Sign In</button>
+                    <button type="submit" id="enter-btn" class="signin-button">Enter</button>
                 </form>
-                
-                <div class="signup-link">
-                    <p>Don't have an account? <a href="#">Sign Up</a></p>
-                </div>
             </div>
             
             <div class="signin-right">
                 <div class="profile-preview">
-                    <h3 class="profile-preview-title">Profile Picture</h3>
-                    <div class="profile-picture-display">
+                    <h3 class="profile-preview-title">Profile Picture (Optional)</h3>
+                    <div class="profile-picture-display" id="profilePicDisplay">
                         <div class="temp-profile-pic">?</div>
                     </div>
-                    <button type="button" class="upload-picture-btn">Choose Picture</button>
-                    <input type="file" id="profilePicInput" accept="image/*" style="display: none;">
+                    <label for="profilePicInput" class="upload-picture-label">Choose Picture</label>
+                    <input type="file" id="profilePicInput" name="profilePic" accept="image/*">
                 </div>
             </div>
         </div>

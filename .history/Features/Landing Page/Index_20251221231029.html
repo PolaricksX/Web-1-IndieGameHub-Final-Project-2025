@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Indie Game Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="logo">INDIE HUB</h1>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="../Store/store.html" class="nav-link">
+                    <span class="nav-icon">🛒</span>
+                    <span class="nav-text">Store</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="../Library/Index.html" class="nav-link">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-text">Library</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="../Profile/index.html" class="nav-link">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-text">Profile</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="landing-container">
+        <div class="galaxy-background"></div>
+        <div class="center-image"></div>
+        
+        <div class="signin-container">
+            <div class="signin-left">
+                <h1 class="signin-title">Welcome to Indie Game Hub</h1>
+                <p class="signin-subtitle">Enter your username to continue</p>
+                
+                <form class="signin-form" id="landingForm">
+                    <div class="form-group">
+                        <label for="username">Username *</label>
+                        <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                    </div>
+                    
+                    <button type="submit" class="signin-button">Enter</button>
+                </form>
+            </div>
+            
+            <div class="signin-right">
+                <div class="profile-preview">
+                    <h3 class="profile-preview-title">Profile Picture (Optional)</h3>
+                    <div class="profile-picture-display" id="profilePicDisplay">
+                        <div class="temp-profile-pic">?</div>
+                    </div>
+                    <button type="button" class="upload-picture-btn" id="uploadBtn">Choose Picture</button>
+                    <input type="file" id="profilePicInput" accept="image/*" style="display: none;">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="LandingPage.js"></script>
+</body>
+</html>

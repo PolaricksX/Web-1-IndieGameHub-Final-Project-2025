@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indie Game Hub - Your Gaming Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="logo">INDIE HUB</h1>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active">
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Home</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="../Store/store.html" class="nav-link">
+                    <span class="nav-icon">🛒</span>
+                    <span class="nav-text">Store</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="../Dashboard/dashboard.html" class="nav-link">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-text">Library</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="../Profile/profile.html" class="nav-link">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-text">Profile</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-text">Community</span>
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">U</div>
+                <div class="user-info">
+                    <p class="user-name">User</p>
+                    <p class="user-status">Online</p>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="search-bar">
+                <input type="text" placeholder="Search games..." class="search-input">
+                <button class="search-btn">🔍</button>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon">🔔</button>
+                <button class="btn-icon">⚙️</button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to Indie Game Hub</h1>
+                <p class="hero-subtitle">Discover amazing indie games from talented developers around the world</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">Explore Store</button>
+                    <button class="btn btn-secondary">Browse Games</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-placeholder">🎮</div>
+            </div>
+        </section>
+
+        <!-- Featured Games -->
+        <section class="featured-section">
+            <div class="section-header">
+                <h2 class="section-title">Featured Games</h2>
+                <a href="#" class="section-link">See All →</a>
+            </div>
+            <div class="games-carousel" id="featuredGames">
+                <!-- Games will be dynamically loaded -->
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories-section">
+            <div class="section-header">
+                <h2 class="section-title">Browse by Category</h2>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <span class="category-icon">⚔️</span>
+                    <h3 class="category-name">Action</h3>
+                </div>
+                <div class="category-card">
+                    <span class="category-icon">🧩</span>
+                    <h3 class="category-name">Puzzle</h3>
+                </div>
+                <div class="category-card">
+                    <span class="category-icon">🏃</span>
+                    <h3 class="category-name">Adventure</h3>
+                </div>
+                <div class="category-card">
+                    <span class="category-icon">🎯</span>
+                    <h3 class="category-name">Strategy</h3>
+                </div>
+                <div class="category-card">
+                    <span class="category-icon">🎨</span>
+                    <h3 class="category-name">Indie</h3>
+                </div>
+                <div class="category-card">
+                    <span class="category-icon">👥</span>
+                    <h3 class="category-name">Multiplayer</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Section -->
+        <section class="trending-section">
+            <div class="section-header">
+                <h2 class="section-title">Trending Now</h2>
+                <a href="#" class="section-link">View More →</a>
+            </div>
+            <div class="games-grid" id="trendingGames">
+                <!-- Games will be dynamically loaded -->
+            </div>
+        </section>
+    </main>
+
+    <script src="LandingPage.js"></script>
+</body>
+</html>

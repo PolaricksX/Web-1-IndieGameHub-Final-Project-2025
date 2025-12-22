@@ -1,0 +1,85 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+.landing-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../../Public/Assets/Landing page.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.start-button {
+    position: relative;
+    z-index: 2;
+    padding: 20px 60px;
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
+    background: rgba(147, 51, 234, 0.9);
+    border: 4px solid rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    box-shadow: 0 8px 32px rgba(147, 51, 234, 0.6),
+                inset 0 2px 10px rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.start-button:hover {
+    background: rgba(168, 85, 247, 1);
+    border-color: white;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 48px rgba(147, 51, 234, 0.8),
+                inset 0 2px 15px rgba(255, 255, 255, 0.4);
+}
+
+.start-button:active {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 24px rgba(147, 51, 234, 0.7),
+                inset 0 2px 8px rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .start-button {
+        padding: 15px 45px;
+        font-size: 36px;
+        letter-spacing: 3px;
+    }
+}
+
+@media (max-width: 480px) {
+    .start-button {
+        padding: 12px 35px;
+        font-size: 28px;
+        letter-spacing: 2px;
+        border-width: 3px;
+    }
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Indie Game Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="profile-container">
+        <!-- Background -->
+        <div class="profile-background"></div>
+        
+        <!-- Main Content Area -->
+        <div class="content-wrapper">
+            <!-- Center Content - Game Stats -->
+            <main class="main-content">
+                <section class="stats-section">
+                    <h2 class="section-title">Recent Activity</h2>
+                    <div class="activity-container" id="activityContainer">
+                        <!-- Will be dynamically populated -->
+                    </div>
+                </section>
+                
+                <section class="stats-section">
+                    <h2 class="section-title">Game Statistics</h2>
+                    <div class="stats-grid" id="statsGrid">
+                        <!-- Will be dynamically populated -->
+                    </div>
+                </section>
+                
+                <section class="stats-section">
+                    <h2 class="section-title">Achievements</h2>
+                    <div class="achievements-container" id="achievementsContainer">
+                        <!-- Will be dynamically populated -->
+                    </div>
+                </section>
+            </main>
+            
+            <!-- Right Sidebar - Profile Info -->
+            <aside class="profile-sidebar">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar-large">
+                            <img src="../../Public/Assets/Profile.png" alt="Profile" class="avatar-img">
+                        </div>
+                        <h2 class="profile-username">Gem Maker</h2>
+                        <p class="profile-level">100 XP</p>
+                    </div>
+                    
+                    <button class="edit-profile-btn">Edit Profile</button>
+                    
+                    <div class="profile-status">
+                        <p class="status-text">Currently Online</p>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Badges</span>
+                            <span class="stat-value">9</span>
+                        </div>
+                        <div class="badges-display">
+                            <div class="badge-icon">🏆</div>
+                            <div class="badge-icon">🎮</div>
+                            <div class="badge-icon">12</div>
+                            <div class="badge-icon">50+</div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-menu">
+                        <div class="menu-item">
+                            <span class="menu-label">Games</span>
+                            <span class="menu-count">61</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-label">Inventory</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-label">Screenshots</span>
+                            <span class="menu-count">7</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-label">Videos</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-label">Workshop Items</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-label">Reviews</span>
+                            <span class="menu-count">1</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-label">Guides</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-label">Artwork</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-label">Groups</span>
+                            <span class="menu-count">28</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+    
+    <script src="profile.js"></script>
+</body>
+</html>

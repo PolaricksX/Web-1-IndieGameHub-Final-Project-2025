@@ -1,0 +1,396 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    width: 200px;
+    background-color: rgba(20, 25, 45, 0.95);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid rgba(147, 51, 234, 0.4);
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.sidebar-header {
+    padding: 24px 20px;
+    border-bottom: 1px solid rgba(147, 51, 234, 0.3);
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 700;
+    color: rgba(147, 51, 234, 0.9);
+    letter-spacing: 1px;
+}
+
+.nav-menu {
+    flex: 1;
+    list-style: none;
+    padding: 20px 0;
+}
+
+.nav-item {
+    margin: 4px 12px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    background-color: rgba(147, 51, 234, 0.2);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.nav-item.active .nav-link {
+    background-color: rgba(147, 51, 234, 0.4);
+    color: white;
+}
+
+.nav-icon {
+    font-size: 20px;
+    margin-right: 12px;
+    width: 24px;
+    display: inline-block;
+}
+
+.nav-text {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.landing-container {
+    margin-left: 200px;
+    position: relative;
+    width: calc(100% - 200px);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.galaxy-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../../Public/Assets/Background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.center-image {
+    position: absolute;
+    width: 80%;
+    max-width: 900px;
+    aspect-ratio: 1 / 1;
+    background-image: url('../../Public/Assets/Landing page.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 2;
+    opacity: 0.3;
+}
+
+/* Sign In Container */
+.signin-container {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    gap: 40px;
+    background: rgba(20, 25, 45, 0.92);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 48px;
+    border: 2px solid rgba(147, 51, 234, 0.4);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    max-width: 900px;
+    width: 90%;
+}
+
+/* Left Side - Sign In Form */
+.signin-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.signin-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.signin-subtitle {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 32px;
+}
+
+.signin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.form-group input {
+    padding: 12px 16px;
+    background: rgba(30, 35, 55, 0.8);
+    border: 2px solid rgba(147, 51, 234, 0.3);
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: rgba(168, 85, 247, 0.8);
+    background: rgba(30, 35, 55, 0.95);
+    box-shadow: 0 0 20px rgba(147, 51, 234, 0.3);
+}
+
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    cursor: pointer;
+}
+
+.forgot-password {
+    font-size: 14px;
+    color: rgba(147, 51, 234, 0.9);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.forgot-password:hover {
+    color: rgba(168, 85, 247, 1);
+}
+
+.signin-button {
+    padding: 14px;
+    background: rgba(147, 51, 234, 0.8);
+    border: 2px solid rgba(168, 85, 247, 0.6);
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    margin-top: 12px;
+}
+
+.signin-button:hover {
+    background: rgba(168, 85, 247, 1);
+    border-color: rgba(168, 85, 247, 0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(147, 51, 234, 0.5);
+}
+
+.signin-button:active {
+    transform: translateY(0);
+}
+
+.signup-link {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(147, 51, 234, 0.3);
+}
+
+.signup-link p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.signup-link a {
+    color: rgba(147, 51, 234, 0.9);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.signup-link a:hover {
+    color: rgba(168, 85, 247, 1);
+}
+
+/* Right Side - Profile Picture */
+.signin-right {
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.profile-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-preview-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    text-align: center;
+}
+
+.profile-picture-display {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid rgba(147, 51, 234, 0.6);
+    box-shadow: 0 8px 32px rgba(147, 51, 234, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #9333ea, #a855f7);
+}
+
+.temp-profile-pic {
+    font-size: 72px;
+    font-weight: 700;
+    color: white;
+}
+
+.upload-picture-btn {
+    padding: 12px 24px;
+    background: rgba(30, 35, 55, 0.8);
+    border: 2px solid rgba(147, 51, 234, 0.5);
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload-picture-btn:hover {
+    background: rgba(147, 51, 234, 0.4);
+    border-color: rgba(168, 85, 247, 0.8);
+    box-shadow: 0 4px 16px rgba(147, 51, 234, 0.3);
+}
+
+/* Responsive design */
+@media (max-width: 968px) {
+    .signin-container {
+        flex-direction: column;
+        gap: 32px;
+        padding: 36px;
+    }
+
+    .signin-right {
+        width: 100%;
+    }
+
+    .center-image {
+        width: 90%;
+    }
+}
+
+@media (max-width: 768px) {
+    .signin-container {
+        padding: 28px;
+    }
+
+    .signin-title {
+        font-size: 28px;
+    }
+
+    .profile-picture-display {
+        width: 150px;
+        height: 150px;
+    }
+
+    .temp-profile-pic {
+        font-size: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .center-image {
+        width: 95%;
+    }
+
+    .signin-container {
+        padding: 20px;
+        width: 95%;
+    }
+
+    .signin-title {
+        font-size: 24px;
+    }
+
+    .signin-subtitle {
+        font-size: 14px;
+    }
+
+    .profile-picture-display {
+        width: 120px;
+        height: 120px;
+    }
+
+    .temp-profile-pic {
+        font-size: 48px;
+    }
+}

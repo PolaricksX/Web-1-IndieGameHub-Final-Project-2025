@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library - Indie Game Hub</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+    <div class="library-container">
+        <!-- Background -->
+        <div class="library-background"></div>
+        
+        <!-- Header with Search Bar and Profile -->
+        <header class="library-header">
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Search your games...">
+                <button class="search-button">🔍</button>
+            </div>
+            
+            <div class="profile-holder">
+                <div class="profile-avatar">U</div>
+                <div class="profile-info">
+                    <p class="profile-name">User Name</p>
+                    <p class="profile-status">Online</p>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Games Container (will be dynamically populated) -->
+        <div class="games-container" id="gamesContainer">
+            <!-- Games will be added dynamically via JavaScript -->
+        </div>
+    </div>
+    
+    <script src="Library.js"></script>
+</body>
+</html>

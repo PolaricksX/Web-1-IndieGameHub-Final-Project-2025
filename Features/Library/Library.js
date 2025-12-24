@@ -41,9 +41,10 @@ function getLastPlayedData() {
 }
 
 function createGameCard(game) {
-  const genreList = game.genres && game.genres.length > 0
-    ? game.genres.map((g) => g.name).join(", ")
-    : "Indie";
+  const genreList =
+    game.genres && game.genres.length > 0
+      ? game.genres.map((g) => g.name).join(", ")
+      : "Indie";
   const playtime = getGamePlaytime(game.id);
 
   const card = $(`
@@ -94,23 +95,25 @@ function displayLibraryGames() {
 
 function loadUserProfile() {
   const userData = sessionStorage.getItem("userData");
-  
+
   if (userData) {
     const user = JSON.parse(userData);
     const profileName = $(".profile-name");
     const profileAvatar = $(".profile-avatar");
-    
+
     if (user.username) {
       profileName.text(user.username);
       profileAvatar.text(user.username.charAt(0).toUpperCase());
     }
-    
+
     if (user.profilePic) {
-      profileAvatar.css({
-        "background": `url(${user.profilePic}) center/cover`,
-        "background-size": "cover",
-        "background-position": "center"
-      }).text("");
+      profileAvatar
+        .css({
+          background: `url(${user.profilePic}) center/cover`,
+          "background-size": "cover",
+          "background-position": "center",
+        })
+        .text("");
     }
   }
 }

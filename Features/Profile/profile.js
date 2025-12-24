@@ -154,9 +154,9 @@ function loadUserProfile() {
 
     if (user.profilePic) {
       profileAvatarLarge.css({
-        "background": `url(${user.profilePic}) center/cover`,
+        background: `url(${user.profilePic}) center/cover`,
         "background-size": "cover",
-        "background-position": "center"
+        "background-position": "center",
       });
       tempAvatar.hide();
     }

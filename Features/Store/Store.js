@@ -71,8 +71,8 @@ function displayGames(games) {
 /// Lazy loading with Intersection Observer
 
 const options = {
-  threshold: [0, 0.3, 1],
-  rootMargin: "50px",
+  threshold: 0,
+  rootMargin: "200px",
 };
 
 const observer = new IntersectionObserver((entries) => {
@@ -80,17 +80,13 @@ const observer = new IntersectionObserver((entries) => {
     const card = $(entry.target);
     const image = card.find(".game-image");
 
-    if (entry.intersectionRatio >= 0.3) {
+    if (entry.isIntersecting) {
       const dataSrc = image.data("src");
       if (dataSrc && !image.hasClass("loaded")) {
         image.attr("src", dataSrc).addClass("loaded");
         card.addClass("visible");
+        observer.unobserve(entry.target);
       }
-    }
-
-    if (entry.intersectionRatio < 0.3) {
-      card.removeClass("visible");
-      image.removeClass("loaded");
     }
   });
 }, options);
@@ -155,7 +151,7 @@ function loadUserProfile() {
     if (user.profilePic) {
       profileAvatar
         .css({
-          "background": `url(${user.profilePic}) center/cover`,
+          background: `url(${user.profilePic}) center/cover`,
           "background-size": "cover",
           "background-position": "center",
         })

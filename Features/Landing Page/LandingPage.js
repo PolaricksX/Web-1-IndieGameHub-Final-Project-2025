@@ -31,7 +31,7 @@ $(document).ready(function () {
         const userDataString = JSON.stringify(userData);
         sessionStorage.setItem("userData", userDataString);
 
-        form[0].submit();
+        window.location.href = "../Library/Index.html";
       };
 
       reader.readAsDataURL(file);
@@ -45,7 +45,7 @@ $(document).ready(function () {
       const userDataString = JSON.stringify(userData);
       sessionStorage.setItem("userData", userDataString);
 
-      form[0].submit();
+      window.location.href = "../Library/Index.html";
     }
   });
 });

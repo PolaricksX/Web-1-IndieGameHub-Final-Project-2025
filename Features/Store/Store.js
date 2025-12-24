@@ -6,7 +6,15 @@ let allGames = [];
 
 /// Create a game card element.
 function createGameCard(game) {
-  const genreList = game.genres.map((g) => g.name).join(", "); // check this later.
+  const genreList =
+    game.genres && game.genres.length > 0
+      ? game.genres.map((g) => g.name).join(", ")
+      : "Indie";
+
+  const description =
+    game.description_raw ||
+    game.short_description ||
+    "No description available.";
 
   const card = $(`
     <div class="game-card">
@@ -14,13 +22,11 @@ function createGameCard(game) {
       <div class="game-info">
         <h3>${game.name}</h3>
         <p class="genres">${genreList}</p>
-        <p class="description">${game.description}</p>
         <button class="add-to-library-btn" data-game-id="${game.id}">Add to Library</button>
       </div>
     </div>
   `);
 
-  // Add click event for the button
   card.find(".add-to-library-btn").on("click", function () {
     addGameToLibrary(game);
   });
@@ -30,15 +36,13 @@ function createGameCard(game) {
 
 /// Add game to library (localStorage)
 function addGameToLibrary(game) {
-  // Get existing library from localStorage
-  let library = JSON.parse(localStorage.getItem("gameLibrary")) || [];
+  let library = JSON.parse(sessionStorage.getItem("gameLibrary")) || [];
 
-  // Check if game already exists in library
   const gameExists = library.some((g) => g.id === game.id);
 
   if (!gameExists) {
     library.push(game);
-    localStorage.setItem("gameLibrary", JSON.stringify(library));
+    sessionStorage.setItem("gameLibrary", JSON.stringify(library));
     alert(`${game.name} added to your library!`);
   } else {
     alert(`${game.name} is already in your library.`);
@@ -135,8 +139,34 @@ function initSearch() {
   });
 }
 
+function loadUserProfile() {
+  const userData = sessionStorage.getItem("userData");
+
+  if (userData) {
+    const user = JSON.parse(userData);
+    const profileName = $("#profileName");
+    const profileAvatar = $("#profileAvatar");
+
+    if (user.username) {
+      profileName.text(user.username);
+      profileAvatar.text(user.username.charAt(0).toUpperCase());
+    }
+
+    if (user.profilePic) {
+      profileAvatar
+        .css({
+          "background-image": `url(${user.profilePic})`,
+          "background-size": "cover",
+          "background-position": "center",
+        })
+        .text("");
+    }
+  }
+}
+
 /// Initialize the store
 function init() {
+  loadUserProfile();
   fetchGames()
     .then((data) => {
       allGames = data.results;

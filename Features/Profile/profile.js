@@ -1,36 +1,18 @@
 "use strict";
 
-/// Get games from localStorage
 function getLibraryGames() {
-  const storedLibrary = localStorage.getItem("gameLibrary");
-
-  if (storedLibrary) {
-    return JSON.parse(storedLibrary);
-  }
-
-  return [];
+  const storedLibrary = sessionStorage.getItem("gameLibrary");
+  return storedLibrary ? JSON.parse(storedLibrary) : [];
 }
 
-/// Get playtime data from localStorage
 function getPlaytimeData() {
-  const storedPlaytime = localStorage.getItem("gamePlaytime");
-
-  if (storedPlaytime) {
-    return JSON.parse(storedPlaytime);
-  }
-
-  return {};
+  const storedPlaytime = sessionStorage.getItem("gamePlaytime");
+  return storedPlaytime ? JSON.parse(storedPlaytime) : {};
 }
 
-/// Get last played timestamp for each game
 function getLastPlayedData() {
-  const storedLastPlayed = localStorage.getItem("gameLastPlayed");
-
-  if (storedLastPlayed) {
-    return JSON.parse(storedLastPlayed);
-  }
-
-  return {};
+  const storedLastPlayed = sessionStorage.getItem("gameLastPlayed");
+  return storedLastPlayed ? JSON.parse(storedLastPlayed) : {};
 }
 
 /// Display recent activity (latest games played)
@@ -156,8 +138,29 @@ function updateGamesCount() {
   $("#gamesCount").text(games.length);
 }
 
+function loadUserProfile() {
+  const userData = sessionStorage.getItem("userData");
+
+  if (userData) {
+    const user = JSON.parse(userData);
+    const profileUsername = $("#profileUsername");
+    const profilePic = $("#profilePic");
+
+    if (user.username) {
+      profileUsername.text(user.username);
+    }
+
+    if (user.profilePic) {
+      profilePic.attr("src", user.profilePic);
+    } else {
+      profilePic.attr("src", "../../Public/Assets/default-avatar.png");
+    }
+  }
+}
+
 /// Initialize profile page
 function init() {
+  loadUserProfile();
   updateGamesCount();
   displayRecentActivity();
   displayGames();

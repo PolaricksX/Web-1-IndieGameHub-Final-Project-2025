@@ -1,8 +1,7 @@
 "use strict";
 
-/// Get games from localStorage
 function getLibraryGames() {
-  const storedLibrary = localStorage.getItem("gameLibrary");
+  const storedLibrary = sessionStorage.getItem("gameLibrary");
 
   if (storedLibrary) {
     return JSON.parse(storedLibrary);
@@ -11,9 +10,8 @@ function getLibraryGames() {
   return [];
 }
 
-/// Get playtime data from localStorage
 function getPlaytimeData() {
-  const storedPlaytime = localStorage.getItem("gamePlaytime");
+  const storedPlaytime = sessionStorage.getItem("gamePlaytime");
 
   if (storedPlaytime) {
     return JSON.parse(storedPlaytime);
@@ -22,49 +20,32 @@ function getPlaytimeData() {
   return {};
 }
 
-/// Get playtime for a specific game (in hours)
 function getGamePlaytime(gameId) {
   const playtimeData = getPlaytimeData();
-
-  if (playtimeData[gameId]) {
-    return playtimeData[gameId];
-  }
-
-  return 0;
+  return playtimeData[gameId] || 0;
 }
 
-/// Add playtime to a game
 function addPlaytime(gameId) {
   const playtimeData = getPlaytimeData();
+  playtimeData[gameId] = (playtimeData[gameId] || 0) + 1;
+  sessionStorage.setItem("gamePlaytime", JSON.stringify(playtimeData));
 
-  if (playtimeData[gameId]) {
-    playtimeData[gameId] = playtimeData[gameId] + 1;
-  } else {
-    playtimeData[gameId] = 1;
-  }
-
-  localStorage.setItem("gamePlaytime", JSON.stringify(playtimeData));
-
-  // Update last played timestamp
   const lastPlayedData = getLastPlayedData();
   lastPlayedData[gameId] = Date.now();
-  localStorage.setItem("gameLastPlayed", JSON.stringify(lastPlayedData));
+  sessionStorage.setItem("gameLastPlayed", JSON.stringify(lastPlayedData));
+}
 }
 
 /// Get last played timestamps
 function getLastPlayedData() {
-  const storedLastPlayed = localStorage.getItem("gameLastPlayed");
-
-  if (storedLastPlayed) {
-    return JSON.parse(storedLastPlayed);
-  }
-
-  return {};
+  const storedLastPlayed = sessionStorage.getItem("gameLastPlayed");
+  return storedLastPlayed ? JSON.parse(storedLastPlayed) : {};
 }
 
-/// Create a game card element
 function createGameCard(game) {
-  const genreList = game.genres.map((g) => g.name).join(", ");
+  const genreList = game.genres && game.genres.length > 0
+    ? game.genres.map((g) => g.name).join(", ")
+    : "Indie";
   const playtime = getGamePlaytime(game.id);
 
   const card = $(`
@@ -113,8 +94,32 @@ function displayLibraryGames() {
   });
 }
 
+function loadUserProfile() {
+  const userData = sessionStorage.getItem("userData");
+  
+  if (userData) {
+    const user = JSON.parse(userData);
+    const profileName = $(".profile-name");
+    const profileAvatar = $(".profile-avatar");
+    
+    if (user.username) {
+      profileName.text(user.username);
+      profileAvatar.text(user.username.charAt(0).toUpperCase());
+    }
+    
+    if (user.profilePic) {
+      profileAvatar.css({
+        "background-image": `url(${user.profilePic})`,
+        "background-size": "cover",
+        "background-position": "center"
+      }).text("");
+    }
+  }
+}
+
 /// Initialize library
 function init() {
+  loadUserProfile();
   displayLibraryGames();
 }
 

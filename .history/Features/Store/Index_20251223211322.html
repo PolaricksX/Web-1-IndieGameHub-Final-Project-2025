@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Store - Indie Game Hub</title>
+    <link rel="stylesheet" href="Style.css" />
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <h1 class="logo">INDIE HUB</h1>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item active">
+          <a href="../Store/Index.html" class="nav-link">
+            <span class="nav-icon">🛒</span>
+            <span class="nav-text">Store</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../Library/Index.html" class="nav-link">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Library</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../Profile/index.html" class="nav-link">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="store-container">
+      <!-- Background -->
+      <div class="store-background"></div>
+
+      <!-- Header with Search Bar -->
+      <header class="store-header">
+        <h1 class="store-title">Game Store</h1>
+        <div class="search-container">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-bar"
+            placeholder="Search for games..."
+          />
+          <button id="searchButton" class="search-button">🔍</button>
+        </div>
+        <div class="profile-holder">
+          <div class="profile-avatar" id="profileAvatar">U</div>
+          <div class="profile-info">
+            <p class="profile-name" id="profileName">User Name</p>
+            <p class="profile-status">Online</p>
+          </div>
+        </div>
+        <div class="filter-options">
+          <select class="filter-select">
+            <option value="all">All Games</option>
+            <option value="new">New Releases</option>
+            <option value="popular">Popular</option>
+            <option value="sale">On Sale</option>
+          </select>
+          <select class="filter-select">
+            <option value="all">All Genres</option>
+            <option value="action">Action</option>
+            <option value="adventure">Adventure</option>
+            <option value="puzzle">Puzzle</option>
+            <option value="strategy">Strategy</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="store-content">
+        <!-- All Games Section -->
+        <section class="games-section">
+          <h2 class="section-title">All Games</h2>
+          <div class="games-grid" id="allGames">
+            <!-- Games will be dynamically added here -->
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="Store.js"></script>
+  </body>
+</html>

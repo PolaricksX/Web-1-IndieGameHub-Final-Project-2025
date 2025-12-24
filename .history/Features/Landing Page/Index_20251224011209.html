@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In - Indie Game Hub</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script type="module" src="LandingPage.js" defer></script>
+  </head>
+  <body>
+    <div class="landing-container">
+      <div class="galaxy-background"></div>
+      <div class="center-image"></div>
+
+      <div class="signin-container">
+        <div class="signin-left">
+          <h1 class="signin-title">Welcome to Indie Game Hub</h1>
+          <p class="signin-subtitle">Enter your username to continue</p>
+
+          <form class="signin-form" id="landingForm" action="" method="post">
+            <div class="form-group">
+              <label for="username">Username *</label>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter your username"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="profilePicInput">Profile Picture (Optional)</label>
+              <input
+                type="file"
+                id="profilePicInput"
+                name="profilePic"
+                accept="image/*"
+              />
+            </div>
+
+            <button type="submit" id="enter-btn" class="signin-button">
+              Enter
+            </button>
+          </form>
+        </div>
+
+        <div class="signin-right">
+          <div class="profile-preview">
+            <h3 class="profile-preview-title">Profile Preview</h3>
+            <div class="profile-picture-display" id="profilePicDisplay">
+              <div class="temp-profile-pic">?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a
+      href="../Library/Index.html"
+      id="libraryLink"
+      style="display: none"
+      aria-hidden="true"
+      >Navigate to Library</a
+    >
+  </body>
+</html>

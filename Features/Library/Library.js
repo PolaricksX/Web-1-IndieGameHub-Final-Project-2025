@@ -1,5 +1,15 @@
 "use strict";
 
+function showNotification(message) {
+  const notification = $("#notification");
+  notification.text(message);
+  notification.addClass("show");
+
+  setTimeout(() => {
+    notification.removeClass("show");
+  }, 3000);
+}
+
 function loadLibrary() {
   const storedLibrary = sessionStorage.getItem("gameLibrary");
 
@@ -117,7 +127,7 @@ function setupPlayButtons() {
       const playtimeContainer = button.siblings(".playtime");
       const playtimeHours = playtimeContainer.find(".playtime-hours");
       playtimeHours.text(updatedPlaytime);
-      alert(`Playing ${game.name}! +1 hour added to playtime.`);
+      showNotification(`Playing ${game.name}! +1 hour added to playtime.`);
     }
   });
 }

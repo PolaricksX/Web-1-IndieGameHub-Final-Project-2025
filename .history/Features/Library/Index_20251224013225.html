@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library - Indie Game Hub</title>
+    <link rel="stylesheet" href="Style.css" />
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script type="module" src="Library.js" defer></script>
+  </head>
+  <body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <h1 class="logo">INDIE HUB</h1>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="../Store/Index.html" class="nav-link">
+            <span class="nav-icon">🛒</span>
+            <span class="nav-text">Store</span>
+          </a>
+        </li>
+        <li class="nav-item active">
+          <a href="../Library/Index.html" class="nav-link">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Library</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../Profile/index.html" class="nav-link">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="library-container">
+      <!-- Background -->
+      <div class="library-background"></div>
+
+      <!-- Header with Search Bar and Profile -->
+      <header class="library-header">
+        <div class="search-container">
+          <input
+            type="text"
+            class="search-bar"
+            placeholder="Search your games..."
+          />
+          <button class="search-button">🔍</button>
+        </div>
+
+        <div class="profile-holder">
+          <div class="profile-avatar">U</div>
+          <div class="profile-info">
+            <p class="profile-name">User Name</p>
+            <p class="profile-status">Online</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Games Container (will be dynamically populated) -->
+      <div class="games-container" id="gamesContainer">
+        <!-- Games will be added dynamically via JavaScript -->
+      </div>
+    </div>
+    
+    <!-- Notification Toast -->
+    <div id="notification" class="notification"></div>
+  </body>
+</html>

@@ -32,7 +32,7 @@ $(function () {
         const userDataString = JSON.stringify(userData);
         sessionStorage.setItem("userData", userDataString);
 
-        $("#libraryLink").click();
+        window.location.href = "../Library/Index.html";
       };
 
       reader.readAsDataURL(file);
@@ -46,7 +46,7 @@ $(function () {
       const userDataString = JSON.stringify(userData);
       sessionStorage.setItem("userData", userDataString);
 
-      $("#libraryLink").click();
+      window.location.href = "../Library/Index.html";
     }
   });
 });

@@ -4,6 +4,16 @@ import { getGames } from "../../Public/games.js";
 
 let allGames = [];
 
+function showNotification(message) {
+  const notification = $("#notification");
+  notification.text(message);
+  notification.addClass("show");
+
+  setTimeout(() => {
+    notification.removeClass("show");
+  }, 3000);
+}
+
 function makeCard(game) {
   let genreList = "Indie";
 
@@ -32,9 +42,12 @@ function makeCard(game) {
 }
 
 function saveGame(game) {
-  const saved = sessionStorage.getItem("gameLibrary");
-  const data = JSON.parse(saved);
-  let library = data || [];
+  const storedLibrary = sessionStorage.getItem("gameLibrary");
+  let library = [];
+
+  if (storedLibrary) {
+    library = JSON.parse(storedLibrary);
+  }
 
   let gameExists = false;
   for (let i = 0; i < library.length; i++) {
@@ -46,11 +59,11 @@ function saveGame(game) {
 
   if (!gameExists) {
     library.push(game);
-    const text = JSON.stringify(library);
-    sessionStorage.setItem("gameLibrary", text);
-    alert(`${game.name} added to your library!`);
+    const libraryString = JSON.stringify(library);
+    sessionStorage.setItem("gameLibrary", libraryString);
+    showNotification(`${game.name} added to your library!`);
   } else {
-    alert(`${game.name} is already in your library.`);
+    showNotification(`${game.name} is already in your library.`);
   }
 }
 
@@ -72,8 +85,8 @@ function showGames(games) {
 
 function setupAddButtons() {
   $("#allGames").on("click", ".add-to-library-btn", function () {
-    const idData = $(this).data("game-id");
-    const gameId = idData * 1;
+    const gameIdData = $(this).data("game-id");
+    const gameId = gameIdData * 1;
 
     let game = null;
     for (let i = 0; i < allGames.length; i++) {
@@ -120,9 +133,9 @@ function setupSearch() {
   const searchButton = $("#searchButton");
 
   const performSearch = () => {
-    const typed = searchInput[0].value;
-    const lower = typed.toLowerCase();
-    const query = lower.trim();
+    const inputValue = searchInput[0].value;
+    const lowercased = inputValue.toLowerCase();
+    const query = lowercased.trim();
 
     if (!query) {
       showGames(allGames);
@@ -130,18 +143,18 @@ function setupSearch() {
       return;
     }
 
-    const matches = [];
+    const filtered = [];
     for (let i = 0; i < allGames.length; i++) {
       const game = allGames[i];
       const gameName = game.name.toLowerCase();
-      const found = gameName.includes(query);
+      const matches = gameName.includes(query);
 
-      if (found) {
-        matches.push(game);
+      if (matches) {
+        filtered.push(game);
       }
     }
 
-    showGames(matches);
+    showGames(filtered);
     watchImages();
   };
 
@@ -155,11 +168,11 @@ function setupSearch() {
 }
 
 function loadProfile() {
-  const saved = sessionStorage.getItem("userData");
+  const userData = sessionStorage.getItem("userData");
 
-  if (saved) {
-    const data = JSON.parse(saved);
-    const user = data;
+  if (userData) {
+    const parsed = JSON.parse(userData);
+    const user = parsed;
     const profileName = $("#profileName");
     const profileAvatar = $("#profileAvatar");
 

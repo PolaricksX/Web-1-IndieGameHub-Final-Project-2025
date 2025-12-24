@@ -167,3 +167,10 @@ function loadProfile() {
     }
   }
 }
+
+$(function () {
+  loadProfile();
+  showLibrary();
+  setupPlayButtons();
+  setupSearch();
+});

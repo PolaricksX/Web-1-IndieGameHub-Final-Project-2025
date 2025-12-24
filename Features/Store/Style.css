@@ -533,3 +533,25 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Notification Toast */
+.notification {
+  position: fixed;
+  bottom: -100px;
+  right: 30px;
+  background: linear-gradient(135deg, #9333ea 0%, #7c3aed 100%);
+  color: white;
+  padding: 16px 24px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(147, 51, 234, 0.4);
+  font-size: 15px;
+  font-weight: 500;
+  transition: bottom 0.3s ease-in-out;
+  z-index: 10000;
+  max-width: 350px;
+  word-wrap: break-word;
+}
+
+.notification.show {
+  bottom: 30px;
+}

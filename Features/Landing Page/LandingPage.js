@@ -1,15 +1,15 @@
 "use strict";
 
-$(document).ready(function () {
+$(function () {
   const form = $("#landingForm");
   const usernameInput = $("#username");
   const profilePicInput = $("#profilePicInput");
 
-  // Handle form submission
-  form[0].addEventListener("submit", function (event) {
+  form.on("submit", function (event) {
     event.preventDefault();
 
-    const username = usernameInput[0].value.trim();
+    const inputValue = usernameInput[0].value;
+    const username = inputValue.trim();
 
     if (!username) {
       alert("Please enter a username");
@@ -23,15 +23,16 @@ $(document).ready(function () {
       const reader = new FileReader();
 
       reader.onload = function (e) {
+        const result = e.target.result;
         const userData = {
           username: username,
-          profilePic: e.target.result,
+          profilePic: result,
         };
 
         const userDataString = JSON.stringify(userData);
         sessionStorage.setItem("userData", userDataString);
 
-        window.location.href = "../Library/Index.html";
+        $("#libraryLink").click();
       };
 
       reader.readAsDataURL(file);
@@ -45,7 +46,7 @@ $(document).ready(function () {
       const userDataString = JSON.stringify(userData);
       sessionStorage.setItem("userData", userDataString);
 
-      window.location.href = "../Library/Index.html";
+      $("#libraryLink").click();
     }
   });
 });

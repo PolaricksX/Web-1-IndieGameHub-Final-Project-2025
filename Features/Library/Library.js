@@ -1,58 +1,69 @@
 "use strict";
 
-function getLibraryGames() {
+function loadLibrary() {
   const storedLibrary = sessionStorage.getItem("gameLibrary");
 
   if (storedLibrary) {
-    return JSON.parse(storedLibrary);
+    const parsed = JSON.parse(storedLibrary);
+    return parsed;
   }
 
   return [];
 }
 
-function getPlaytimeData() {
+function loadPlaytime() {
   const storedPlaytime = sessionStorage.getItem("gamePlaytime");
 
   if (storedPlaytime) {
-    return JSON.parse(storedPlaytime);
+    const parsed = JSON.parse(storedPlaytime);
+    return parsed;
   }
 
   return {};
 }
 
-function getGamePlaytime(gameId) {
-  const playtimeData = getPlaytimeData();
-  return playtimeData[gameId] || 0;
+function loadLastPlayed() {
+  const storedLastPlayed = sessionStorage.getItem("gameLastPlayed");
+
+  if (storedLastPlayed) {
+    const parsed = JSON.parse(storedLastPlayed);
+    return parsed;
+  }
+
+  return {};
 }
 
 function addPlaytime(gameId) {
-  const playtimeData = getPlaytimeData();
-  playtimeData[gameId] = (playtimeData[gameId] || 0) + 1;
-  sessionStorage.setItem("gamePlaytime", JSON.stringify(playtimeData));
+  const playtimeData = loadPlaytime();
 
-  const lastPlayedData = getLastPlayedData();
+  if (playtimeData[gameId]) {
+    playtimeData[gameId] = playtimeData[gameId] + 1;
+  } else {
+    playtimeData[gameId] = 1;
+  }
+
+  const playtimeString = JSON.stringify(playtimeData);
+  sessionStorage.setItem("gamePlaytime", playtimeString);
+
+  const lastPlayedData = loadLastPlayed();
   lastPlayedData[gameId] = Date.now();
-  sessionStorage.setItem("gameLastPlayed", JSON.stringify(lastPlayedData));
+  const lastPlayedString = JSON.stringify(lastPlayedData);
+  sessionStorage.setItem("gameLastPlayed", lastPlayedString);
+
+  return playtimeData[gameId];
 }
 
-function getLastPlayedData() {
-  const storedLastPlayed = sessionStorage.getItem("gameLastPlayed");
-  return storedLastPlayed ? JSON.parse(storedLastPlayed) : {};
-}
-
-function createGameCard(game) {
-  const genreList =
-    game.genres && game.genres.length > 0
-      ? game.genres.map((g) => g.name).join(", ")
-      : "Indie";
-  const playtime = getGamePlaytime(game.id);
+function makeCard(game, playtimeData) {
+  let playtime = 0;
+  if (playtimeData[game.id]) {
+    playtime = playtimeData[game.id];
+  }
 
   const card = $(`
     <div class="game-card">
       <img src="${game.background_image}" alt="${game.name}" class="game-image">
       <div class="game-info">
         <h3>${game.name}</h3>
-        <p class="genres">${genreList}</p>
         <p class="playtime">Playtime: <span class="playtime-hours">${playtime}</span> hours</p>
         <button class="play-btn" data-game-id="${game.id}">Play Game</button>
       </div>
@@ -62,73 +73,97 @@ function createGameCard(game) {
   return card;
 }
 
-/// Display all games in the library
-function displayLibraryGames() {
+function showLibrary(gamesToDisplay) {
   const container = $("#gamesContainer");
-  const games = getLibraryGames();
+  let games = loadLibrary();
 
-  // Clear container
-  container.empty();
+  if (gamesToDisplay) {
+    games = gamesToDisplay;
+  }
+
+  container[0].innerHTML = "";
 
   if (games.length === 0) {
-    container.html(
-      '<p class="no-games">Your library is empty. Visit the Store to add games!</p>'
-    );
+    container[0].innerHTML =
+      '<p class="no-games">Your library is empty. Visit the Store to add games!</p>';
     return;
   }
 
-  // Create and append game cards
-  games.forEach((game) => {
-    const card = createGameCard(game);
+  const playtimeData = loadPlaytime();
+
+  for (let i = 0; i < games.length; i++) {
+    const card = makeCard(games[i], playtimeData);
     container.append(card);
-  });
+  }
 }
 
-function initPlayButtons() {
+function setupPlayButtons() {
   $("#gamesContainer").on("click", ".play-btn", function () {
-    const gameId = parseInt($(this).data("game-id"));
-    const games = getLibraryGames();
-    const game = games.find((g) => g.id === gameId);
-    
+    const gameIdData = $(this).data("game-id");
+    const gameId = gameIdData * 1;
+    const games = loadLibrary();
+
+    let game = null;
+    for (let i = 0; i < games.length; i++) {
+      if (games[i].id === gameId) {
+        game = games[i];
+        break;
+      }
+    }
+
     if (game) {
-      addPlaytime(gameId);
-      $(this).siblings(".playtime").find(".playtime-hours").text(getGamePlaytime(gameId));
+      const updatedPlaytime = addPlaytime(gameId);
+      const button = $(this);
+      const playtimeContainer = button.siblings(".playtime");
+      const playtimeHours = playtimeContainer.find(".playtime-hours");
+      playtimeHours.text(updatedPlaytime);
       alert(`Playing ${game.name}! +1 hour added to playtime.`);
     }
   });
 }
 
-function loadUserProfile() {
+function setupSearch() {
+  $(".search-bar").on("input", function () {
+    const searchValue = $(this)[0].value;
+    const searchTerm = searchValue.toLowerCase();
+    const allGames = loadLibrary();
+
+    if (searchTerm === "") {
+      showLibrary();
+      return;
+    }
+
+    const filteredGames = [];
+    for (let i = 0; i < allGames.length; i++) {
+      const game = allGames[i];
+      const gameName = game.name.toLowerCase();
+      const matches = gameName.includes(searchTerm);
+      if (matches) {
+        filteredGames.push(game);
+      }
+    }
+
+    showLibrary(filteredGames);
+  });
+}
+
+function loadProfile() {
   const userData = sessionStorage.getItem("userData");
 
   if (userData) {
-    const user = JSON.parse(userData);
+    const parsed = JSON.parse(userData);
+    const user = parsed;
     const profileName = $(".profile-name");
     const profileAvatar = $(".profile-avatar");
 
-    if (user.username) {
-      profileName.text(user.username);
-      profileAvatar.text(user.username.charAt(0).toUpperCase());
-    }
+    profileName.text(user.username);
 
     if (user.profilePic) {
-      profileAvatar
-        .css({
-          background: `url(${user.profilePic}) center/cover`,
-          "background-size": "cover",
-          "background-position": "center",
-        })
-        .text("");
+      profileAvatar.css({
+        background: `url(${user.profilePic}) center/cover`,
+        "background-size": "cover",
+        "background-position": "center",
+      });
     }
   }
 }
-
-/// Initialize library
-function init() {
-  loadUserProfile();
-  initPlayButtons();
-  displayLibraryGames();
-}
-
-// Run when page loads
-$(document).ready(init);

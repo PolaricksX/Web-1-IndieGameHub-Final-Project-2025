@@ -1,15 +1,21 @@
 "use strict";
 
-import { fetchGames } from "../../Public/games.js";
+import { getGames } from "../../Public/games.js";
 
 let allGames = [];
 
-/// Create a game card element.
-function createGameCard(game) {
-  const genreList =
-    game.genres && game.genres.length > 0
-      ? game.genres.map((g) => g.name).join(", ")
-      : "Indie";
+function makeCard(game) {
+  let genreList = "Indie";
+
+  if (game.genres && game.genres.length > 0) {
+    genreList = "";
+    for (let i = 0; i < game.genres.length; i++) {
+      if (i > 0) {
+        genreList = genreList + ", ";
+      }
+      genreList = genreList + game.genres[i].name;
+    }
+  }
 
   const card = $(`
     <div class="game-card">
@@ -25,181 +31,171 @@ function createGameCard(game) {
   return card;
 }
 
-/// Add game to library (localStorage)
-function addGameToLibrary(game) {
-  let library = JSON.parse(sessionStorage.getItem("gameLibrary")) || [];
+function saveGame(game) {
+  const saved = sessionStorage.getItem("gameLibrary");
+  const data = JSON.parse(saved);
+  let library = data || [];
 
-  const gameExists = library.some((g) => g.id === game.id);
+  let gameExists = false;
+  for (let i = 0; i < library.length; i++) {
+    if (library[i].id === game.id) {
+      gameExists = true;
+      break;
+    }
+  }
 
   if (!gameExists) {
     library.push(game);
-    sessionStorage.setItem("gameLibrary", JSON.stringify(library));
+    const text = JSON.stringify(library);
+    sessionStorage.setItem("gameLibrary", text);
     alert(`${game.name} added to your library!`);
   } else {
     alert(`${game.name} is already in your library.`);
   }
 }
 
-/// Display Games/Creating Cards.
-
-function displayGames(games) {
+function showGames(games) {
   const container = $("#allGames");
-  container.empty();
+  container[0].innerHTML = "";
 
   if (games.length === 0) {
-    container.html(
-      '<p class="no-results">No games found matching your search.</p>'
-    );
+    container[0].innerHTML =
+      '<p class="no-results">No games found matching your search.</p>';
     return;
   }
 
-  games.forEach((game) => {
-    const card = createGameCard(game);
+  for (let i = 0; i < games.length; i++) {
+    const card = makeCard(games[i]);
     container.append(card);
-  });
+  }
 }
 
-function initAddToLibrary() {
+function setupAddButtons() {
   $("#allGames").on("click", ".add-to-library-btn", function () {
-    const gameId = parseInt($(this).data("game-id"));
-    const game = allGames.find((g) => g.id === gameId);
-    if (game) {
-      addGameToLibrary(game);
-    }
-  });
-}
+    const idData = $(this).data("game-id");
+    const gameId = idData * 1;
 
-/// Lazy loading with Intersection Observer
-
-const options = {
-  threshold: 0,
-  rootMargin: "200px",
-};
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    const card = $(entry.target);
-    const image = card.find(".game-image");
-
-    if (entry.isIntersecting) {
-      const dataSrc = image.data("src");
-      if (dataSrc && !image.hasClass("loaded")) {
-        image.attr("src", dataSrc).addClass("loaded");
-        card.addClass("visible");
-        observer.unobserve(entry.target);
+    let game = null;
+    for (let i = 0; i < allGames.length; i++) {
+      if (allGames[i].id === gameId) {
+        game = allGames[i];
+        break;
       }
     }
-  });
-}, options);
 
-function observeGameImages() {
-  const cards = $(".game-card");
-  cards.each(function () {
+    if (game) {
+      saveGame(game);
+    }
+  });
+}
+
+function watchImages() {
+  const images = $(".game-card");
+
+  const options = {
+    threshold: 0,
+  };
+
+  const observer = new IntersectionObserver((entries, observe) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const card = $(entry.target);
+        const image = card.find(".game-image");
+        const dataSrc = image.data("src");
+
+        image.attr("src", dataSrc).addClass("loaded");
+        card.addClass("visible");
+        observe.unobserve(entry.target);
+      }
+    });
+  }, options);
+
+  images.each(function () {
     observer.observe(this);
   });
 }
 
-// Search Functionality.
-
-function initSearch() {
+function setupSearch() {
   const searchInput = $("#searchInput");
   const searchButton = $("#searchButton");
 
   const performSearch = () => {
-    const query = searchInput[0].value.toLowerCase().trim();
+    const typed = searchInput[0].value;
+    const lower = typed.toLowerCase();
+    const query = lower.trim();
 
     if (!query) {
-      displayGames(allGames);
-      observeGameImages();
+      showGames(allGames);
+      watchImages();
       return;
     }
 
-    const filtered = allGames.filter((game) => 
-      game.name.toLowerCase().includes(query)
-    );
+    const matches = [];
+    for (let i = 0; i < allGames.length; i++) {
+      const game = allGames[i];
+      const gameName = game.name.toLowerCase();
+      const found = gameName.includes(query);
 
-    displayGames(filtered);
-    observeGameImages();
+      if (found) {
+        matches.push(game);
+      }
+    }
+
+    showGames(matches);
+    watchImages();
   };
 
-  searchButton[0].addEventListener("click", performSearch);
-  searchInput[0].addEventListener("keypress", (keypress) => {
-    if (keypress.key === "Enter") {
+  searchButton.on("click", performSearch);
+  searchInput.on("keypress", (keypress) => {
+    const key = keypress.key;
+    if (key === "Enter") {
       performSearch();
     }
   });
 }
 
-function initGenreFilter() {
-  const genreFilter = $("#genreFilter");
+function loadProfile() {
+  const saved = sessionStorage.getItem("userData");
 
-  genreFilter[0].addEventListener("change", () => {
-    const selectedGenre = genreFilter[0].value.toLowerCase();
-
-    if (selectedGenre === "all") {
-      displayGames(allGames);
-      observeGameImages();
-      return;
-    }
-
-    const filtered = allGames.filter((game) => {
-      return (
-        game.genres &&
-        game.genres.some((genre) =>
-          genre.name.toLowerCase().includes(selectedGenre)
-        )
-      );
-    });
-
-    displayGames(filtered);
-    observeGameImages();
-  });
-}
-
-function loadUserProfile() {
-  const userData = sessionStorage.getItem("userData");
-
-  if (userData) {
-    const user = JSON.parse(userData);
+  if (saved) {
+    const data = JSON.parse(saved);
+    const user = data;
     const profileName = $("#profileName");
     const profileAvatar = $("#profileAvatar");
 
-    if (user.username) {
-      profileName.text(user.username);
-      profileAvatar.text(user.username.charAt(0).toUpperCase());
-    }
+    profileName.text(user.username);
+    const firstChar = user.username.charAt(0);
+    profileAvatar.text(firstChar);
 
     if (user.profilePic) {
-      profileAvatar
-        .css({
-          background: `url(${user.profilePic}) center/cover`,
-          "background-size": "cover",
-          "background-position": "center",
-        })
-        .text("");
+      const picUrl = user.profilePic;
+      profileAvatar.css({
+        background: `url(${picUrl}) center/cover`,
+        "background-size": "cover",
+        "background-position": "center",
+      });
+      profileAvatar.text("");
     }
   }
 }
 
-/// Initialize the store
-function init() {
-  loadUserProfile();
-  initAddToLibrary();
-  fetchGames()
+function start() {
+  loadProfile();
+  setupAddButtons();
+  getGames()
     .then((data) => {
-      allGames = data.results;
-      displayGames(allGames);
-      observeGameImages();
-      initSearch();
-      initGenreFilter();
+      const results = data.results;
+      allGames = results;
+      showGames(allGames);
+      watchImages();
+      setupSearch();
     })
     .catch((error) => {
       console.error("Failed to fetch games:", error);
-      $("#allGames").html(
-        '<p class="no-results">Failed to load games. Please try again later.</p>'
-      );
+      const container = $("#allGames");
+      container[0].innerHTML =
+        '<p class="no-results">Failed to load games. Please try again later.</p>';
     });
 }
 
-// Run when page loads
-$(document).ready(init);
+start();

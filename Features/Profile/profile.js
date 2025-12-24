@@ -1,54 +1,62 @@
 "use strict";
 
-function getLibraryGames() {
-  const storedLibrary = sessionStorage.getItem("gameLibrary");
-  return storedLibrary ? JSON.parse(storedLibrary) : [];
+function loadLibrary() {
+  const saved = sessionStorage.getItem("gameLibrary");
+  if (saved) {
+    const data = JSON.parse(saved);
+    return data;
+  }
+  return [];
 }
 
-function getPlaytimeData() {
-  const storedPlaytime = sessionStorage.getItem("gamePlaytime");
-  return storedPlaytime ? JSON.parse(storedPlaytime) : {};
+function loadPlaytime() {
+  const saved = sessionStorage.getItem("gamePlaytime");
+  if (saved) {
+    const data = JSON.parse(saved);
+    return data;
+  }
+  return {};
 }
 
-function getLastPlayedData() {
-  const storedLastPlayed = sessionStorage.getItem("gameLastPlayed");
-  return storedLastPlayed ? JSON.parse(storedLastPlayed) : {};
+function loadLastPlayed() {
+  const saved = sessionStorage.getItem("gameLastPlayed");
+  if (saved) {
+    const data = JSON.parse(saved);
+    return data;
+  }
+  return {};
 }
 
-/// Display recent activity (latest games played)
-function displayRecentActivity() {
+function showActivity() {
   const container = $("#activityContainer");
-  const games = getLibraryGames();
-  const playtimeData = getPlaytimeData();
-  const lastPlayedData = getLastPlayedData();
+  const games = loadLibrary();
+  const hours = loadPlaytime();
+  const lastPlayed = loadLastPlayed();
 
-  container.empty();
+  container[0].innerHTML = "";
 
   if (games.length === 0) {
-    container.html(
-      '<p class="no-activity">No recent activity. Start playing games!</p>'
-    );
+    container[0].innerHTML =
+      '<p class="no-activity">No recent activity. Start playing games!</p>';
     return;
   }
 
-  // Filter games that have been played and sort by last played time
   const playedGames = [];
 
   for (let i = 0; i < games.length; i++) {
     const game = games[i];
-    const playtime = playtimeData[game.id];
-    const lastPlayed = lastPlayedData[game.id];
+    const playtime = hours[game.id];
+    const whenPlayed = lastPlayed[game.id];
 
     if (playtime && playtime > 0) {
       playedGames.push({
         game: game,
         playtime: playtime,
-        lastPlayed: lastPlayed,
+        lastPlayed: whenPlayed,
       });
     }
   }
 
-  // Sort by last played (most recent first)
   const sortByLastPlayed = (a, b) => {
     if (!a.lastPlayed) {
       return 1;
@@ -56,19 +64,18 @@ function displayRecentActivity() {
     if (!b.lastPlayed) {
       return -1;
     }
-    return b.lastPlayed - a.lastPlayed;
+    const diff = b.lastPlayed - a.lastPlayed;
+    return diff;
   };
 
   playedGames.sort(sortByLastPlayed);
 
   if (playedGames.length === 0) {
-    container.html(
-      '<p class="no-activity">No games played yet. Click "Play Game" in your library!</p>'
-    );
+    container[0].innerHTML =
+      '<p class="no-activity">No games played yet. Click "Play Game" in your library!</p>';
     return;
   }
 
-  // Display only the most recent 3 games
   const recentGames = playedGames.slice(0, 3);
 
   for (let i = 0; i < recentGames.length; i++) {
@@ -76,7 +83,9 @@ function displayRecentActivity() {
     let lastPlayedText = "Never";
 
     if (item.lastPlayed) {
-      lastPlayedText = new Date(item.lastPlayed).toLocaleDateString();
+      const date = new Date(item.lastPlayed);
+      const formatted = date.toLocaleDateString();
+      lastPlayedText = formatted;
     }
 
     const activityCard = $(`
@@ -94,76 +103,79 @@ function displayRecentActivity() {
   }
 }
 
-/// Display all games with playtime
-function displayGames() {
+function showGames() {
   const container = $("#gamesList");
-  const games = getLibraryGames();
-  const playtimeData = getPlaytimeData();
+  const games = loadLibrary();
+  const hours = loadPlaytime();
 
-  container.empty();
+  container[0].innerHTML = "";
 
   if (games.length === 0) {
-    container.html(
-      '<p class="no-games">No games in your library yet. Visit the Store!</p>'
-    );
+    container[0].innerHTML =
+      '<p class="no-games">No games in your library yet. Visit the Store!</p>';
     return;
   }
 
-  games.forEach((game) => {
-    const hours = playtimeData[game.id] || 0;
+  for (let i = 0; i < games.length; i++) {
+    const game = games[i];
+    let playtime = 0;
+
+    if (hours[game.id]) {
+      playtime = hours[game.id];
+    }
 
     const gameCard = $(`
       <div class="game-card-profile">
         <img src="${game.background_image}" alt="${game.name}" class="game-image-profile">
         <div class="game-info-profile">
           <h3 class="game-title-profile">${game.name}</h3>
-          <p class="game-playtime-profile">${hours} hours played</p>
+          <p class="game-playtime-profile">${playtime} hours played</p>
         </div>
       </div>
     `);
 
     container.append(gameCard);
-  });
+  }
 }
 
-/// Update games count in sidebar
-function updateGamesCount() {
-  const games = getLibraryGames();
-  $("#gamesCount").text(games.length);
+function updateCount() {
+  const games = loadLibrary();
+  const count = games.length;
+  const countElement = $("#gamesCount");
+  countElement.text(count);
 }
 
-function loadUserProfile() {
+function loadProfile() {
   const userData = sessionStorage.getItem("userData");
 
   if (userData) {
-    const user = JSON.parse(userData);
+    const parsed = JSON.parse(userData);
+    const user = parsed;
     const profileUsername = $("#profileUsername");
     const profileAvatarLarge = $("#profileAvatarLarge");
     const tempAvatar = profileAvatarLarge.find(".temp-avatar");
 
-    if (user.username) {
-      profileUsername.text(user.username);
-      tempAvatar.text(user.username.charAt(0).toUpperCase());
-    }
+    profileUsername.text(user.username);
+    const firstChar = user.username.charAt(0);
+    tempAvatar.text(firstChar);
 
     if (user.profilePic) {
+      const picUrl = user.profilePic;
       profileAvatarLarge.css({
-        background: `url(${user.profilePic}) center/cover`,
+        background: `url(${picUrl}) center/cover`,
         "background-size": "cover",
         "background-position": "center",
       });
-      tempAvatar.hide();
+      tempAvatar[0].style.display = "none";
     }
   }
 }
 
-/// Initialize profile page
-function init() {
-  loadUserProfile();
-  updateGamesCount();
-  displayRecentActivity();
-  displayGames();
+function start() {
+  loadProfile();
+  updateCount();
+  showActivity();
+  showGames();
 }
 
-// Run when page loads
-$(document).ready(init);
+start();

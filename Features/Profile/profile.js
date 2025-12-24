@@ -144,16 +144,21 @@ function loadUserProfile() {
   if (userData) {
     const user = JSON.parse(userData);
     const profileUsername = $("#profileUsername");
-    const profilePic = $("#profilePic");
+    const profileAvatarLarge = $("#profileAvatarLarge");
+    const tempAvatar = profileAvatarLarge.find(".temp-avatar");
 
     if (user.username) {
       profileUsername.text(user.username);
+      tempAvatar.text(user.username.charAt(0).toUpperCase());
     }
 
     if (user.profilePic) {
-      profilePic.attr("src", user.profilePic);
-    } else {
-      profilePic.attr("src", "../../Public/Assets/default-avatar.png");
+      profileAvatarLarge.css({
+        "background": `url(${user.profilePic}) center/cover`,
+        "background-size": "cover",
+        "background-position": "center"
+      });
+      tempAvatar.hide();
     }
   }
 }

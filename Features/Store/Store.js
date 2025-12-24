@@ -155,7 +155,7 @@ function loadUserProfile() {
     if (user.profilePic) {
       profileAvatar
         .css({
-          "background-image": `url(${user.profilePic})`,
+          "background": `url(${user.profilePic}) center/cover`,
           "background-size": "cover",
           "background-position": "center",
         })

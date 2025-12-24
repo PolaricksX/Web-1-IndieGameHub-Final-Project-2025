@@ -34,9 +34,7 @@ function addPlaytime(gameId) {
   lastPlayedData[gameId] = Date.now();
   sessionStorage.setItem("gameLastPlayed", JSON.stringify(lastPlayedData));
 }
-}
 
-/// Get last played timestamps
 function getLastPlayedData() {
   const storedLastPlayed = sessionStorage.getItem("gameLastPlayed");
   return storedLastPlayed ? JSON.parse(storedLastPlayed) : {};
@@ -109,7 +107,7 @@ function loadUserProfile() {
     
     if (user.profilePic) {
       profileAvatar.css({
-        "background-image": `url(${user.profilePic})`,
+        "background": `url(${user.profilePic}) center/cover`,
         "background-size": "cover",
         "background-position": "center"
       }).text("");

@@ -109,14 +109,8 @@ function displayGames() {
     return;
   }
 
-  for (let i = 0; i < games.length; i++) {
-    const game = games[i];
-    const playtime = playtimeData[game.id];
-    let hours = 0;
-
-    if (playtime) {
-      hours = playtime;
-    }
+  games.forEach((game) => {
+    const hours = playtimeData[game.id] || 0;
 
     const gameCard = $(`
       <div class="game-card-profile">
@@ -129,7 +123,7 @@ function displayGames() {
     `);
 
     container.append(gameCard);
-  }
+  });
 }
 
 /// Update games count in sidebar

@@ -11,11 +11,6 @@ function createGameCard(game) {
       ? game.genres.map((g) => g.name).join(", ")
       : "Indie";
 
-  const description =
-    game.description_raw ||
-    game.short_description ||
-    "No description available.";
-
   const card = $(`
     <div class="game-card">
       <img data-src="${game.background_image}" alt="${game.name}" class="game-image">
@@ -26,10 +21,6 @@ function createGameCard(game) {
       </div>
     </div>
   `);
-
-  card.find(".add-to-library-btn").on("click", function () {
-    addGameToLibrary(game);
-  });
 
   return card;
 }
@@ -65,6 +56,16 @@ function displayGames(games) {
   games.forEach((game) => {
     const card = createGameCard(game);
     container.append(card);
+  });
+}
+
+function initAddToLibrary() {
+  $("#allGames").on("click", ".add-to-library-btn", function () {
+    const gameId = parseInt($(this).data("game-id"));
+    const game = allGames.find((g) => g.id === gameId);
+    if (game) {
+      addGameToLibrary(game);
+    }
   });
 }
 
@@ -113,15 +114,9 @@ function initSearch() {
       return;
     }
 
-    const filtered = [];
-    for (let i = 0; i < allGames.length; i++) {
-      const gameName = allGames[i].name.toLowerCase();
-
-      if (gameName.search(query) !== -1) {
-        // checking if the the game was found.
-        filtered.push(allGames[i]);
-      }
-    }
+    const filtered = allGames.filter((game) => 
+      game.name.toLowerCase().includes(query)
+    );
 
     displayGames(filtered);
     observeGameImages();
@@ -132,6 +127,32 @@ function initSearch() {
     if (keypress.key === "Enter") {
       performSearch();
     }
+  });
+}
+
+function initGenreFilter() {
+  const genreFilter = $("#genreFilter");
+
+  genreFilter[0].addEventListener("change", () => {
+    const selectedGenre = genreFilter[0].value.toLowerCase();
+
+    if (selectedGenre === "all") {
+      displayGames(allGames);
+      observeGameImages();
+      return;
+    }
+
+    const filtered = allGames.filter((game) => {
+      return (
+        game.genres &&
+        game.genres.some((genre) =>
+          genre.name.toLowerCase().includes(selectedGenre)
+        )
+      );
+    });
+
+    displayGames(filtered);
+    observeGameImages();
   });
 }
 
@@ -163,12 +184,14 @@ function loadUserProfile() {
 /// Initialize the store
 function init() {
   loadUserProfile();
+  initAddToLibrary();
   fetchGames()
     .then((data) => {
       allGames = data.results;
       displayGames(allGames);
       observeGameImages();
       initSearch();
+      initGenreFilter();
     })
     .catch((error) => {
       console.error("Failed to fetch games:", error);

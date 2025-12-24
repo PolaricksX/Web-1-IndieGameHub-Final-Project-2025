@@ -53,20 +53,11 @@ function createGameCard(game) {
       <div class="game-info">
         <h3>${game.name}</h3>
         <p class="genres">${genreList}</p>
-        <p class="description">${game.description}</p>
         <p class="playtime">Playtime: <span class="playtime-hours">${playtime}</span> hours</p>
         <button class="play-btn" data-game-id="${game.id}">Play Game</button>
       </div>
     </div>
   `);
-
-  // Add click event for play button
-  card.find(".play-btn").on("click", function () {
-    addPlaytime(game.id);
-    // Update playtime display
-    card.find(".playtime-hours").text(getGamePlaytime(game.id));
-    alert(`Playing ${game.name}! +1 hour added to playtime.`);
-  });
 
   return card;
 }
@@ -90,6 +81,20 @@ function displayLibraryGames() {
   games.forEach((game) => {
     const card = createGameCard(game);
     container.append(card);
+  });
+}
+
+function initPlayButtons() {
+  $("#gamesContainer").on("click", ".play-btn", function () {
+    const gameId = parseInt($(this).data("game-id"));
+    const games = getLibraryGames();
+    const game = games.find((g) => g.id === gameId);
+    
+    if (game) {
+      addPlaytime(gameId);
+      $(this).siblings(".playtime").find(".playtime-hours").text(getGamePlaytime(gameId));
+      alert(`Playing ${game.name}! +1 hour added to playtime.`);
+    }
   });
 }
 
@@ -121,6 +126,7 @@ function loadUserProfile() {
 /// Initialize library
 function init() {
   loadUserProfile();
+  initPlayButtons();
   displayLibraryGames();
 }
 

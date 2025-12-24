@@ -1,6 +1,6 @@
-import { MOCK_GAMES } from "../../Constants/games.js";
+"use strict";
 
-("use strict");
+import { fetchGames } from "../../Public/games.js";
 
 let allGames = [];
 
@@ -15,11 +15,34 @@ function createGameCard(game) {
         <h3>${game.name}</h3>
         <p class="genres">${genreList}</p>
         <p class="description">${game.description}</p>
+        <button class="add-to-library-btn" data-game-id="${game.id}">Add to Library</button>
       </div>
     </div>
   `);
 
+  // Add click event for the button
+  card.find(".add-to-library-btn").on("click", function () {
+    addGameToLibrary(game);
+  });
+
   return card;
+}
+
+/// Add game to library (localStorage)
+function addGameToLibrary(game) {
+  // Get existing library from localStorage
+  let library = JSON.parse(localStorage.getItem("gameLibrary")) || [];
+
+  // Check if game already exists in library
+  const gameExists = library.some((g) => g.id === game.id);
+
+  if (!gameExists) {
+    library.push(game);
+    localStorage.setItem("gameLibrary", JSON.stringify(library));
+    alert(`${game.name} added to your library!`);
+  } else {
+    alert(`${game.name} is already in your library.`);
+  }
 }
 
 /// Display Games/Creating Cards.
@@ -111,3 +134,23 @@ function initSearch() {
     }
   });
 }
+
+/// Initialize the store
+function init() {
+  fetchGames()
+    .then((data) => {
+      allGames = data.results;
+      displayGames(allGames);
+      observeGameImages();
+      initSearch();
+    })
+    .catch((error) => {
+      console.error("Failed to fetch games:", error);
+      $("#allGames").html(
+        '<p class="no-results">Failed to load games. Please try again later.</p>'
+      );
+    });
+}
+
+// Run when page loads
+$(document).ready(init);

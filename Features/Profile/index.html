@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Profile - Indie Game Hub</title>
     <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
   </head>
   <body>
     <!-- Sidebar Navigation -->
@@ -14,7 +19,7 @@
       </div>
       <ul class="nav-menu">
         <li class="nav-item">
-          <a href="../Store/store.html" class="nav-link">
+          <a href="../Store/Index.html" class="nav-link">
             <span class="nav-icon">🛒</span>
             <span class="nav-text">Store</span>
           </a>
@@ -50,15 +55,8 @@
           </section>
 
           <section class="stats-section">
-            <h2 class="section-title">Game Statistics</h2>
-            <div class="stats-grid" id="statsGrid">
-              <!-- Will be dynamically populated -->
-            </div>
-          </section>
-
-          <section class="stats-section">
-            <h2 class="section-title">Achievements</h2>
-            <div class="achievements-container" id="achievementsContainer">
+            <h2 class="section-title">Games</h2>
+            <div class="games-list" id="gamesList">
               <!-- Will be dynamically populated -->
             </div>
           </section>
@@ -84,9 +82,9 @@
             <div class="profile-menu">
               <div class="menu-item">
                 <span class="menu-label">Games</span>
-                <span class="menu-count">0</span>
+                <span class="menu-count" id="gamesCount">0</span>
               </div>
-              <div class="menu-item">
+              <div class="menu-item inactive">
                 <span class="menu-label">Inventory</span>
               </div>
             </div>
